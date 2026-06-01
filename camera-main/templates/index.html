@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prisma AI | Intelligent OCR Powered by AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <div class="app-frame">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="#hero" aria-label="Prisma AI home">
+        <span class="brand-mark">P</span>
+        <span>
+          <strong>Prisma AI</strong>
+          <small>OCR Intelligence</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#scanner" class="active"><i class="fa-solid fa-wand-magic-sparkles"></i> Scanner</a>
+        <a href="#results"><i class="fa-solid fa-file-lines"></i> Results</a>
+        <a href="#stats"><i class="fa-solid fa-chart-simple"></i> Analytics</a>
+        <a href="#features"><i class="fa-solid fa-layer-group"></i> Features</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span>AI Confidence</span>
+        <strong id="sidebarConfidence">99.2%</strong>
+        <div class="confidence-track"><span></span></div>
+      </div>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar glass-panel">
+        <div>
+          <span class="eyebrow">Enterprise OCR Workspace</span>
+          <h1>Prisma AI</h1>
+        </div>
+        <nav class="top-links" aria-label="Quick navigation">
+          <a href="#scanner">Scan</a>
+          <a href="#results">Export</a>
+          <a href="#features">Features</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero-section" id="hero">
+          <div class="hero-copy">
+            <span class="status-pill"><i class="fa-solid fa-sparkles"></i> Intelligent OCR Powered by AI</span>
+            <h2>Extract text from images with a premium AI scanning cockpit.</h2>
+            <p>Capture documents live, upload images, review clean OCR output, and export results from a focused interface built for modern teams.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#scanner"><i class="fa-solid fa-camera"></i> Start Scanning</a>
+              <a class="btn btn-secondary" href="#results"><i class="fa-solid fa-arrow-down"></i> View Results</a>
+            </div>
+          </div>
+
+          <div class="hero-orbit glass-panel">
+            <div class="scan-preview">
+              <div class="scan-header">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="document-lines">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="scan-beam"></div>
+            </div>
+            <div class="floating-insight">
+              <small>Live extraction</small>
+              <strong>0.82s</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" id="stats" aria-label="AI OCR statistics">
+          <article class="stat-card glass-panel">
+            <span>Accuracy</span>
+            <strong id="accuracyValue">98.9%</strong>
+            <small>Adaptive text recognition</small>
+          </article>
+          <article class="stat-card glass-panel">
+            <span>Scan Speed</span>
+            <strong id="speedValue">0.82s</strong>
+            <small>Average image processing</small>
+          </article>
+          <article class="stat-card glass-panel">
+            <span>Total Documents</span>
+            <strong id="docsValue">1,284</strong>
+            <small>Processed in workspace</small>
+          </article>
+          <article class="stat-card glass-panel">
+            <span>AI Confidence</span>
+            <strong id="confidenceValue">99.2%</strong>
+            <small>Current scan readiness</small>
+          </article>
+        </section>
+
+        <section class="workspace-grid" id="scanner">
+          <article class="scanner-panel glass-panel">
+            <div class="section-heading">
+              <span class="eyebrow">AI OCR Scanner Panel</span>
+              <h2>Scan from webcam or upload a document image.</h2>
+            </div>
+
+            <div class="camera-stage">
+              <video id="video" autoplay muted playsinline></video>
+              <img id="previewImage" src="" alt="Uploaded document preview" />
+              <div class="stage-empty" id="stageEmpty">
+                <i class="fa-solid fa-camera-retro"></i>
+                <span>Camera or uploaded image preview</span>
+              </div>
+              <div class="scanner-line" id="scannerLine"></div>
+              <div class="stage-badge"><i class="fa-solid fa-circle"></i> Live scanner</div>
+            </div>
+
+            <div class="control-row">
+              <button class="btn btn-secondary" id="startCameraButton" type="button"><i class="fa-solid fa-video"></i> Start Camera</button>
+              <button class="btn btn-primary" id="captureButton" type="button"><i class="fa-solid fa-crosshairs"></i> Scan Frame</button>
+              <button class="btn btn-secondary" id="scanUploadButton" type="button"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button>
+            </div>
+
+            <label class="drop-zone" id="dropZone">
+              <input type="file" id="uploadInput" accept="image/*" />
+              <i class="fa-solid fa-file-arrow-up"></i>
+              <strong>Drag and drop an image to scan</strong>
+              <span>JPG, PNG, WEBP, and camera captures are supported.</span>
+            </label>
+          </article>
+
+          <article class="results-panel glass-panel" id="results">
+            <div class="section-heading compact">
+              <span class="eyebrow">OCR Results Section</span>
+              <h2>Extracted text</h2>
+            </div>
+
+            <div class="result-box">
+              <div class="loading-overlay" id="loadingOverlay">
+                <div class="loader"></div>
+                <span>Prisma AI is reading your document</span>
+              </div>
+              <pre id="resultText">Your extracted text will appear here after a scan.</pre>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-secondary" id="copyButton" type="button"><i class="fa-regular fa-copy"></i> Copy Text</button>
+              <button class="btn btn-secondary" id="downloadPdfButton" type="button"><i class="fa-regular fa-file-pdf"></i> Download PDF</button>
+              <button class="btn btn-primary" id="downloadTxtButton" type="button"><i class="fa-regular fa-file-lines"></i> Download TXT</button>
+            </div>
+
+            <div class="result-meta">
+              <span id="statusText">Ready to scan.</span>
+              <span id="analysisText">No document analyzed yet.</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="features-section" id="features">
+          <div class="section-heading">
+            <span class="eyebrow">Platform Features</span>
+            <h2>Built for fast, reliable document intelligence.</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card glass-panel"><i class="fa-solid fa-bolt"></i><h3>Real-time OCR</h3><p>Capture and process document text with immediate feedback.</p></article>
+            <article class="feature-card glass-panel"><i class="fa-solid fa-language"></i><h3>Multi-language Support</h3><p>Designed for global document workflows and mixed text inputs.</p></article>
+            <article class="feature-card glass-panel"><i class="fa-solid fa-brain"></i><h3>AI Text Recognition</h3><p>Uses AI-driven recognition to improve extraction quality.</p></article>
+            <article class="feature-card glass-panel"><i class="fa-solid fa-gauge-high"></i><h3>Fast Document Scanning</h3><p>Optimized scan states keep the experience quick and clear.</p></article>
+            <article class="feature-card glass-panel"><i class="fa-solid fa-sliders"></i><h3>Smart Preprocessing</h3><p>Clean visual handling improves readability before extraction.</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="footer">
+        <p>&copy; Prisma AI</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
